@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Альфред: AI-ассистент для юристов</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #FBF9F6;
+            color: #1A1A1A;
+            line-height: 1.6;
+        }
+        .page {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 60px;
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid #8C7851;
+            margin-bottom: 40px;
+        }
+        .title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1A1A1A;
+            letter-spacing: -0.5px;
+        }
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-top: 12px;
+        }
+        .section {
+            margin: 40px 0;
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #8C7851;
+            margin-bottom: 16px;
+            border-left: 4px solid #8C7851;
+            padding-left: 16px;
+        }
+        .content {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .content p {
+            margin-bottom: 12px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 24px 0;
+        }
+        .feature-card {
+            padding: 20px;
+            background: #F5F0E6;
+            border-radius: 8px;
+            border-left: 3px solid #8C7851;
+        }
+        .feature-title {
+            font-weight: 600;
+            color: #1A1A1A;
+            margin-bottom: 8px;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+        }
+        .comparison-table th {
+            background: #8C7851;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .comparison-table td {
+            border: 1px solid #E5E5E5;
+            padding: 12px;
+        }
+        .comparison-table tr:nth-child(even) {
+            background: #FBF9F6;
+        }
+        .highlight {
+            background: #FFF9E6;
+            font-weight: 500;
+        }
+        .pricing-card {
+            background: white;
+            border: 2px solid #E5E5E5;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .pricing-card.featured {
+            border-color: #8C7851;
+            background: #FFF9E6;
+        }
+        .price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1A1A1A;
+            margin: 16px 0;
+        }
+        .price-period {
+            font-size: 14px;
+            color: #666;
+        }
+        .contact-info {
+            text-align: center;
+            padding: 40px 0;
+            background: #F5F0E6;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        .contact-item {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+        .chart-container {
+            margin: 40px 0;
+            padding: 20px;
+            background: #FBF9F6;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="header">
+            <h1 class="title">Альфред</h1>
+            <p class="subtitle">AI-ассистент для юристов нового поколения</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Что такое Альфред?</h2>
+            <div class="content">
+                <p><strong>Альфред</strong> — это интеллектуальная агентская система, созданная специально для юристов. Он не просто отвечает на вопросы, а <strong>работает как виртуальный помощник</strong>: анализирует документы, автоматизирует рутину и помогает в принятии решений.</p>
+                <p>В отличие от обычных чат-ботов, Альфред умеет:</p>
+                <ul>
+                    <li>Понимать контекст ваших дел и клиентов</li>
+                    <li>Автоматически сортировать документы и уведомлять о сроках</li>
+                    <li>Проактивно предлагать решения на основе практики</li>
+                    <li>Интегрироваться с вашими рабочими инструментами</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Возможности</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-title">📄 OCR + Автосортировка</div>
+                    <p class="content">Переводит фото и сканы в структурированные документы Word. Автоматически сортирует по папкам, определяет тип документа (иск, договор, решение).</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">🔍 AI-анализ документов</div>
+                    <p class="content">Извлекает сущности: суммы, даты, стороны, реквизиты. Находит нестыковки и риски в договорах.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">📧 Интеграция с почтой</div>
+                    <p class="content">Читает вашу почту, извлекает задачи из писем клиентов, сортирует входящие, создаёт напоминания.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">💬 Telegram-бот</div>
+                    <p class="content">Общайтесь как с человеком. Добавьте в рабочие чаты — Альфред помогает прямо там. Команды: «найди», «сравни», «извлеки».</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">🗂 Яндекс.Диск интеграция</div>
+                    <p class="content">Киньте документ на Диск — Альфред автоматически подхватит, проанализирует и добавит в базу знаний.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">⚖️ Мониторинг судов</div>
+                    <p class="content">Автоматически сканирует суды РФ (sudrf.ru и др.). Уведомляет о новых делах, изменениях в статусе, свежих решениях.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Как работает Агентская система</h2>
+            <div class="content">
+                <p>Альфред построен на <strong>Cronos</strong> — агентской архитектуре с несколькими специализированными помощниками:</p>
+                <ul>
+                    <li><strong>Альфред (главный)</strong> — оркестратор, общается с вами, понимает задачи</li>
+                    <li><strong>Мая (инженер)</strong> — техническая автоматизация, интеграции, скрипты</li>
+                    <li><strong>Рин (исследователь)</strong> — поиск по базам законов, судебная практика, сравнение</li>
+                    <li><strong>Тесса (оператор)</strong> — мониторинг системы, health-checks, уведомления</li>
+                </ul>
+                <p>Агенты работают вместе, обмениваются информацией и решают задачи быстрее, чем один человек.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Альфред vs Консультант Плюс</h2>
+            <div class="content">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Возможность</th>
+                            <th>Консультант Плюс</th>
+                            <th>Альфред</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>База законов и ФЗ</td>
+                            <td>✓</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>AI-анализ документов</td>
+                            <td>−</td>
+                            <td class="highlight">✓ (OCR + сущности)</td>
+                        </tr>
+                        <tr>
+                            <td>Автосортировка документов</td>
+                            <td>−</td>
+                            <td class="highlight">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Интеграция с почтой</td>
+                            <td>−</td>
+                            <td class="highlight">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Проактивные уведомления</td>
+                            <td>−</td>
+                            <td class="highlight">✓ (мониторинг судов)</td>
+                        </tr>
+                        <tr>
+                            <td>Telegram-бот</td>
+                            <td>−</td>
+                            <td class="highlight">✓ (работает в чатах)</td>
+                        </tr>
+                        <tr>
+                            <td>Галлюцинации</td>
+                            <td>Возможны</td>
+                            <td class="highlight">Нет (факты проверяются)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Тарифы</h2>
+            <div class="pricing-card featured">
+                <h3>Бесплатный тестовый период</h3>
+                <div class="price">0 ₽</div>
+                <div class="price-period">Навсегда для ранних тестеров</div>
+                <p style="margin-top: 16px; color: #666;">Для мамы Ани — безлимитный тестовый доступ при участии в разработке</p>
+            </div>
+            <p style="text-align: center; color: #666; margin-top: 20px;">Полные тарифы будут определены после этапа тестирования</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Что нужно для тестирования</h2>
+            <div class="content">
+                <p>Для начала работы мы попросим:</p>
+                <ol>
+                    <li><strong>2-3 реальных документа</strong> — сканы договоров, исков, решений</li>
+                    <li><strong>Фичбек</strong> — что понравилось, что не работает, какие фичи нужны</li>
+                    <li><strong>30-60 минут в неделю</strong> — пробовать новые возможности, отвечать на вопросы</li>
+                </ol>
+                <p style="margin-top: 16px; color: #666;">Ничего не нужно устанавливать — всё работает через Telegram и браузер.</p>
+            </div>
+        </div>
+
+        <div class="contact-info">
+            <h3 style="margin-bottom: 16px;">Контакты</h3>
+            <p class="contact-item">👤 Разработчик: Алекс</p>
+            <p class="contact-item">📧 Telegram: @aleksesipenko</p>
+            <p class="contact-item">🌐 Демонстрация: <a href="https://aleksesipenko.github.io/chronos-landing/" style="color: #8C7851;">chronos-landing</a></p>
+            <p class="contact-item" style="margin-top: 16px; font-size: 14px; color: #666;">Готов ответить на любые вопросы</p>
+        </div>
+    </div>
+</body>
+</html>
